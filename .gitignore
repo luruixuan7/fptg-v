@@ -1,0 +1,29 @@
+# The two datasets that cannot be pushed are kept out of git here; see
+# by_experiment/8_dataset/DATASETS.md. They are also absent from the working copy.
+/by_experiment/8_dataset/PEMS07.csv
+/by_experiment/8_dataset/traffic.csv
+
+# ---- Python / OS / editor junk ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ---- experiment outputs that must never be committed ----
+checkpoints/
+test_results/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+wandb/
