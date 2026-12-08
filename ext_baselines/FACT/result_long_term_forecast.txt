@@ -1,0 +1,4 @@
+long_term_forecast_smoke_FACT_custom_ftM_sl96_ll48_pl48_dm64_nh8_el1_dl1_df64_expand2_dc4_fc3_ebtimeF_dtFalse_smoke_0  
+long_term_forecast_smoke_FACT_custom_ftM_sl96_ll48_pl48_dm64_nh8_el1_dl1_df64_expand2_dc4_fc3_ebtimeF_dtFalse_smoke_0  
+mse:0.6373187899589539, mae:0.5866898894309998, rmse:0.7983224987983704, mape:71.5579833984375,  patch:0, dropout:0.1, learning_rate:0.0005
+

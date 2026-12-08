@@ -1,0 +1,16 @@
+PatchTST exchange_rate 8 32 48 2021 main
+PatchTST exchange_rate 8 32 96 2021 main
+PatchTST exchange_rate 8 32 192 2021 main
+PatchTST exchange_rate 8 32 336 2021 main
+PatchTST exchange_rate 8 32 720 2021 main
+PatchTST weather 21 32 48 2021 main
+PatchTST weather 21 32 96 2021 main
+PatchTST weather 21 32 192 2021 main
+PatchTST weather 21 32 336 2021 main
+PatchTST weather 21 32 720 2021 main
+PatchTST solar 137 32 48 2021 main
+PatchTST solar 137 32 96 2021 main
+PatchTST solar 137 32 192 2021 main
+PatchTST solar 137 32 336 2021 main
+PatchTST solar 137 32 720 2021 main
+FAiT ETTh2 7 32 336 2021 ext

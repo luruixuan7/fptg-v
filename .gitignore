@@ -1,0 +1,21 @@
+# FPTG-V
+
+# --- large / generated artifacts (not part of the repo) ---
+dataset/
+checkpoints/
+logs/
+*_logs/
+__pycache__/
+*.pyc
+*.bak
+*.bak_*
+.ipynb_checkpoints/
+test_results/
+predictions/
+*.pth
+*.pt
+*.zip
+
+# --- benchmark data (download separately; see data/dataset_descriptions.csv) ---
+data/*.csv
+!data/dataset_descriptions.csv

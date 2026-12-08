@@ -1,0 +1,92 @@
+# FPTG-V: Frequency–Phase–Temporal–Gating Forecaster with a Variate Branch
+
+FPTG-V is a multivariate time-series forecaster built for **traffic networks** read as one wide
+multivariate series (hundreds of sensors, horizons of hours to days). Each of its four branches is
+admitted by a measured property of the data, not by assumption, and the parameters that carry the
+forecast are sized by the lookback and the horizon rather than by the sensor count.
+
+**Headline results** (one run per cell, protocol below, every number verified cell-by-cell against
+the raw CSVs in `results/csv/`):
+
+- Traffic, 13-model field: **28 of 60 comparisons won (46.7%)**, iTransformer 22; wins on **all six**
+  traffic networks (PEMS03/04/07/08, PEMS-BAY, Traffic).
+- Thirteen benchmarks overall: **50 of 130 comparisons (38.5%)**, more than twice the runner-up.
+- vs. five further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST):
+  on traffic FPTG-V dominates (FACT 21–4 over the 25 common cells, FAiT/FreTS/PatchTST 5–0); on the
+  seven general benchmarks the newer frequency baselines lead, which the paper reports honestly as
+  *non-transfer* rather than as an advantage.
+- Ablations (multi-seed): removing the cross-variate branch costs **+22.8%** MSE (PEMS-BAY, P=336) /
+  +3.0% (PEMS08, P=48); removing the spectral coupling costs **+14.1%** (PEMS08, P=48). Phase
+  controls: the fixed horizon-implied rotation is worth 1–3%, the learnable gain is inert.
+
+## Repository layout
+
+```
+FPTG-V/
+├── models/            model zoo (see below)
+├── layers/ exp/ utils/ data_provider/
+├── run.py             entry point (extended with --patch_len/--stride, --freq)
+├── data_factory.py    dataset loading (val/test evaluated without shuffle)
+├── ext_baselines/     FACT, FAiT, FreDN, DTFMixer sources (code only, third-party)
+├── scripts/           queue/worker/train scripts used for the 640-cell grid + endgame runner
+├── results/csv/       canonical per-run results (see below)
+├── results/best_results/  per-cell best-test text outputs (ext models)
+├── data/              dataset_descriptions.csv only (the CSVs themselves are not in this repo)
+├── requirements.txt
+└── README.md
+```
+
+### Model zoo (`models/`)
+- **Main model**: `MixFLinear.py` — registered as `MixFLinearX8` (= FPTG-V).
+- **Ablations**: `MixFLinearAblBin/X V/Phase/FiLM/Temp/Freq/Head`, `MixFLinear_noFiLM/noPhase/shallowFreq/singlePred`,
+  `MixFLinear_freqOnly`, `MixFLinear_freqRetain_025/050/075`, `MixFLinear_depth1/2/4/5`, `MixFLinearX2..X9`.
+- **Phase controls**: `MixFLinearPhaseLinear/NoAmp/NoRot`.
+- **Field baselines**: iTransformer, TexFilter, PaiFilter (FilterNet), PatchTST, FreTS, FITS, DLinear,
+  RLinear, GLinear, MixLinear, Informer, Autoformer, FEDformer, Pyraformer (+ TSF/tslib variants).
+- **ext_baselines/**: FACT, FAiT, FreDN, DTFMixer (their own repos' code; see each subfolder's README).
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+mkdir -p dataset && cd dataset
+# download the benchmarks (PEMS03/04/07/08, PEMS-BAY, Traffic, ETTh1/h2, ETTm1/m2, Exchange, Weather,
+# Solar, Electricity) as CSVs; see data/dataset_descriptions.csv for sensors/sampling.
+cd ..
+python -u run.py --model MixFLinearX8 --data PEMS08 --pred_len 96 --seq_len 336 \
+  --lr 0.001 --seed 2021 --batch_size 16 --epochs 15 --patience 5
+```
+
+Model-specific notes: PatchTST needs `--patch_len 16 --stride 8`; FACT needs `--freq h` and its own
+flags; ext models run from their folders in `ext_baselines/`.
+
+## Protocol (every cell in this repo)
+
+- Lookback `L=336`; horizons `T ∈ {48, 96, 192, 336, 720}`; one run per cell, seed 2021.
+- Adam, lr 0.001 halved per epoch, ≤15 epochs, early stop patience 5; no per-model tuning.
+- Batch size 32 (small benchmarks) / 16 (mid) / 8 (widest); val and test evaluated without shuffle.
+- Seed study re-runs the traffic grid with seeds 2022/2023 (see `results/csv/results_r2_seeds.csv`).
+
+## Results files
+
+| File | Content |
+|---|---|
+| `results/csv/results_r2_wA.csv`, `results_r2_wB.csv` | main queue, one row per finished cell (model, dataset, P, seed, MSE, MAE) |
+| `results/csv/results_r2_ext.csv` | ext queue (FACT/FAiT/FreDN/DTFMixer) |
+| `results/csv/results_r2_seeds.csv` | multi-seed runs |
+| `results/csv/results_r2_skipped.csv` | every cell that did not fit the 10 GB GPU / 16 GB RAM at L=336, with the SKIP_MEM reason (dmesg-verified OOMs) |
+| `results/csv/main_grid.csv`, `results_master.csv`, `results_seedprobe.csv` | consolidated grids used for the paper tables |
+
+## Hardware limits (disclosed, not hidden)
+
+Cells that could not run on the 10 GB GPU / 16 GB RAM are recorded in
+`results/csv/results_r2_skipped.csv` — PatchTST & FreTS on the ≥300-sensor networks, FAiT/FreDN/DTFMixer
+beyond 300 sensors and on Solar, DTFMixer only on the seven-channel sets, FACT test-phase on the
+wide/long cells, FreTS/FAiT/DTFMixer on Solar.
+
+## Attribution
+
+The training harness derives from the Time-Series-Library layout; the baseline implementations
+(TexFilter, PaiFilter/FilterNet, PatchTST, FreTS, FACT, FAiT, FreDN, DTFMixer, the TSF variants)
+are the respective authors' code, retrained here under one protocol. See the subfolder READMEs for
+their original licenses. FPTG-V itself (models/MixFLinear*.py) is this project's implementation.

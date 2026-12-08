@@ -1,0 +1,3 @@
+long_term_forecast_smoke_261204_015728_FAiT_custom_sl-96_pl-48_var-7_dm-64_stages-4_2P1i_1P1i_dec-2_des-smoke_0  
+mae: 0.61713, mse: 0.71166, r2: -0.13740, pear: 0.22599, mase: 1.68257
+
