@@ -11,13 +11,16 @@ the raw CSVs in `results/csv/`):
 - Traffic, 13-model field: **28 of 60 comparisons won (46.7%)**, iTransformer 22; wins on **all six**
   traffic networks (PEMS03/04/07/08, PEMS-BAY, Traffic).
 - Thirteen benchmarks overall: **50 of 130 comparisons (38.5%)**, more than twice the runner-up.
-- vs. five further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST):
-  on traffic FPTG-V dominates (FACT 21–4 over the 25 common cells, FAiT/FreTS/PatchTST 5–0); on the
-  seven general benchmarks the newer frequency baselines lead, which the paper reports honestly as
+- vs. six further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST,
+  DTFMixer): on traffic only FACT fits the grid and FPTG-V wins 21 of the 25 common cells; on the
+  seven general benchmarks the newer frequency baselines lead (FreTS 23/30, FAiT 27/34, FreDN 21/28,
+  DTFMixer 18/25, PatchTST 24/35, FACT 17/32 against FPTG-V), which the paper reports honestly as
   *non-transfer* rather than as an advantage.
 - Ablations (multi-seed): removing the cross-variate branch costs **+22.8%** MSE (PEMS-BAY, P=336) /
   +3.0% (PEMS08, P=48); removing the spectral coupling costs **+14.1%** (PEMS08, P=48). Phase
-  controls: the fixed horizon-implied rotation is worth 1–3%, the learnable gain is inert.
+  controls (seed-matched): the controls move the error within the run-to-run noise floor
+  (−3.5% to +3.9%), so the fixed rotation is reported as a horizon-conditioned inductive bias kept
+  at negligible cost, not as a measured gain.
 
 ## Repository layout
 
