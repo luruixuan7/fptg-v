@@ -11,12 +11,13 @@ the raw CSVs in `results/csv/`):
 
 - Traffic, 13-model field: **28 of 60 comparisons won (46.7%)**, iTransformer 22; wins on **all six**
   traffic networks (PEMS03/04/07/08, PEMS-BAY, Traffic).
-- Thirteen benchmarks overall: **50 of 130 comparisons (38.5%)**, more than twice the runner-up.
+- Thirteen benchmarks overall: **55 of 130 comparisons (42.3%)**, more than twice the runner-up.
 - vs. six further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST,
-  DTFMixer), evaluated separately from the primary 13-model field and not counted in the 130-comparison
-  tally: on traffic only FACT fits the grid and takes one cell; over the cells both sides run, the
-  newer frequency baselines lead on the seven general benchmarks (FreTS 23/30, FAiT 27/34, FreDN 21/28,
-  DTFMixer 18/25, PatchTST 24/35, FACT 17/32 against FPTG-V), which the paper reports as
+  DTFMixer), evaluated separately from the primary field and not counted in the 130-comparison
+  tally: on the traffic cells where they ran, FPTG-V wins 21 of the 25 common FACT cells and all five
+  common cells of each of FAiT, FreTS and PatchTST (FreDN and DTFMixer did not run on traffic); over
+  all the cells both sides run, FACT wins 14 of 41 against FPTG-V, FAiT 19 of 25, FreDN 14 of 20,
+  FreTS 18 of 25, DTFMixer 14 of 20 and PatchTST 11 of 25, which the paper reports as
   *domain-specific* rather than as an advantage.
 - Ablations (Table IV, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
   removing the cross-variate branch costs **+14.2%/+23.1%** MSE (PEMS-BAY, P=48/P=336) and averages
