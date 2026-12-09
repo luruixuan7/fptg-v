@@ -21,7 +21,7 @@ the raw CSVs in `results/csv/`):
 - Ablations (Table IV, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
   removing the cross-variate branch costs **+14.2%/+23.1%** MSE (PEMS-BAY, P=48/P=336) and averages
   **+5.5%**; the per-bin bypass control averages **+3.9%**. The two further seeds measured on
-  PEMS08@48 give +4.6%/+0.5% for the cross-variate removal (main run +2.2%) and +15.2%/+11.9% for the
+  PEMS08@48 give +4.6%/+0.5% for the cross-variate removal (main run +3.2%) and +15.2%/+11.9% for the
   per-bin control (main run +8.5%): the direction reproduces at every seed while the magnitude varies.
   Phase controls (seed-matched, seven runs published in `results/`): the controls move the error by
   −3.5% to +3.9% of MSE at the two identity cells (PEMS04/PEMS08 at P=336) and by −0.9% to +1.6% where
