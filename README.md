@@ -1,7 +1,8 @@
 # FPTG-V: Frequency–Phase–Temporal–Gating Forecaster with a Variate Branch
 
 FPTG-V is a multivariate time-series forecaster built for **traffic networks** read as one wide
-multivariate series (hundreds of sensors, horizons of hours to days). Each of its four branches is
+multivariate series (hundreds of sensors, horizons from four hours to one month depending on the
+sampling frequency). Each of its four branches is
 admitted by a measured property of the data, not by assumption, and the parameters that carry the
 forecast are sized by the lookback and the horizon rather than by the sensor count.
 
@@ -12,15 +13,20 @@ the raw CSVs in `results/csv/`):
   traffic networks (PEMS03/04/07/08, PEMS-BAY, Traffic).
 - Thirteen benchmarks overall: **50 of 130 comparisons (38.5%)**, more than twice the runner-up.
 - vs. six further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST,
-  DTFMixer): on traffic only FACT fits the grid and FPTG-V wins 21 of the 25 common cells; on the
-  seven general benchmarks the newer frequency baselines lead (FreTS 23/30, FAiT 27/34, FreDN 21/28,
-  DTFMixer 18/25, PatchTST 24/35, FACT 17/32 against FPTG-V), which the paper reports honestly as
-  *non-transfer* rather than as an advantage.
-- Ablations (multi-seed): removing the cross-variate branch costs **+22.8%** MSE (PEMS-BAY, P=336) /
-  +3.0% (PEMS08, P=48); removing the spectral coupling costs **+14.1%** (PEMS08, P=48). Phase
-  controls (seed-matched): the controls move the error within the run-to-run noise floor
-  (−3.5% to +3.9%), so the fixed rotation is reported as a horizon-conditioned inductive bias kept
-  at negligible cost, not as a measured gain.
+  DTFMixer), evaluated separately from the primary 13-model field and not counted in the 130-comparison
+  tally: on traffic only FACT fits the grid and takes one cell; over the cells both sides run, the
+  newer frequency baselines lead on the seven general benchmarks (FreTS 23/30, FAiT 27/34, FreDN 21/28,
+  DTFMixer 18/25, PatchTST 24/35, FACT 17/32 against FPTG-V), which the paper reports as
+  *domain-specific* rather than as an advantage.
+- Ablations (Table IV, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
+  removing the cross-variate branch costs **+14.2%/+23.1%** MSE (PEMS-BAY, P=48/P=336) and averages
+  **+5.5%**; the per-bin bypass control averages **+3.9%**. The two further seeds measured on
+  PEMS08@48 give +4.6%/+0.5% for the cross-variate removal (main run +2.2%) and +15.2%/+11.9% for the
+  per-bin control (main run +8.5%): the direction reproduces at every seed while the magnitude varies.
+  Phase controls (seed-matched): removing the branch changes the error by −0.1% to +3.7%, removing
+  only the gain by −0.9% to +0.6%, and the linear head alone by −0.9% to +0.9% — every delta lies
+  inside the run-to-run noise floor, so the fixed rotation is reported as a horizon-conditioned
+  inductive bias kept at negligible cost, not as a measured gain.
 
 ## Repository layout
 
