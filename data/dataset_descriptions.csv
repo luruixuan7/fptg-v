@@ -4,12 +4,12 @@ PEMS04,307,5 min,2018-01-01 00:00:00,2018-02-28 23:55:00
 PEMS07,883,5 min,2017-05-01 00:00:00,2017-08-06 23:55:00
 PEMS08,170,5 min,2018-01-01 00:00:00,2018-03-03 23:55:00
 PEMS-BAY,325,5 min,2017-01-01 00:00:00,2017-06-30 22:55:00
-Traffic,?,1 h,ERR:[Errno 2] No such file or directory: '/home/project/data/fptg2/dataset/Traffic.csv',
+Traffic,862,1 h,2016-07-01 02:00:00,2018-07-02 01:00:00
 ETTh1,7,1 h,2016-07-01 00:00:00,2018-06-26 19:00:00
 ETTh2,7,1 h,2016-07-01 00:00:00,2018-06-26 19:00:00
 ETTm1,7,15 min,2016-07-01 00:00:00,2018-06-26 19:45:00
 ETTm2,7,15 min,2016-07-01 00:00:00,2018-06-26 19:45:00
-Exchange,?,1 d,ERR:[Errno 2] No such file or directory: '/home/project/data/fptg2/dataset/Exchange.csv',
-Weather,?,10 min,ERR:[Errno 2] No such file or directory: '/home/project/data/fptg2/dataset/Weather.csv',
-Solar,?,10 min,ERR:[Errno 2] No such file or directory: '/home/project/data/fptg2/dataset/Solar.csv',
-Electricity,?,1 h,ERR:[Errno 2] No such file or directory: '/home/project/data/fptg2/dataset/Electricity.csv',
+Exchange,8,1 d,1990-01-01 00:00:00,2010-10-10 00:00:00
+Weather,21,10 min,2020-01-01 00:00:00,2021-01-01 00:00:00
+Solar,137,10 min,2006-01-01 00:00:00,2006-12-31 23:50:00
+Electricity,321,1 h,2016-07-01 00:00:00,2019-07-02 01:00:00

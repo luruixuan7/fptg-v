@@ -23,10 +23,11 @@ the raw CSVs in `results/csv/`):
   **+5.5%**; the per-bin bypass control averages **+3.9%**. The two further seeds measured on
   PEMS08@48 give +4.6%/+0.5% for the cross-variate removal (main run +2.2%) and +15.2%/+11.9% for the
   per-bin control (main run +8.5%): the direction reproduces at every seed while the magnitude varies.
-  Phase controls (seed-matched): removing the branch changes the error by −0.1% to +3.7%, removing
-  only the gain by −0.9% to +0.6%, and the linear head alone by −0.9% to +0.9% — every delta lies
-  inside the run-to-run noise floor, so the fixed rotation is reported as a horizon-conditioned
-  inductive bias kept at negligible cost, not as a measured gain.
+  Phase controls (seed-matched, seven runs published in `results/`): the controls move the error by
+  −3.5% to +3.9% of MSE at the two identity cells (PEMS04/PEMS08 at P=336) and by −0.9% to +1.6% where
+  the rotation is not trivial — every delta lies inside the run-to-run noise floor, so the fixed
+  rotation is reported as a horizon-conditioned inductive bias kept at negligible cost, not as a
+  measured gain.
 
 ## Repository layout
 
@@ -46,12 +47,20 @@ FPTG-V/
 ```
 
 ### Model zoo (`models/`)
-- **Main model**: `MixFLinear.py` — registered as `MixFLinearX8` (= FPTG-V).
-- **Ablations**: `MixFLinearAblBin/X V/Phase/FiLM/Temp/Freq/Head`, `MixFLinear_noFiLM/noPhase/shallowFreq/singlePred`,
-  `MixFLinear_freqOnly`, `MixFLinear_freqRetain_025/050/075`, `MixFLinear_depth1/2/4/5`, `MixFLinearX2..X9`.
-- **Phase controls**: `MixFLinearPhaseLinear/NoAmp/NoRot`.
+- **Main model**: `MixFLinearX8.py` — registered as `MixFLinearX8`; this file **is FPTG-V**, the model
+  the paper describes. Every paper number for the proposed model comes from this file's runs.
+- **Ablations** (Table IV): `MixFLinearAblBin/XV/Phase/FiLM/Temp/Freq/Head` — one branch removed or the
+  spectral transform bypassed per file; these are the paper's ablation variants.
+- **Phase controls**: `MixFLinearPhaseLinear/NoAmp/NoRot` — the three seed-matched controls of the
+  phase-branch analysis.
+- **Development artifacts (not paper models)**: `MixFLinear.py` (the per-channel base without the
+  cross-variate branch), `MixFLinearX.py`, `MixFLinearX2..X7`, `MixFLinearX9` (xv-branch iterations),
+  `MixFLinear_depth1/2/4/5`, `MixFLinear_freqOnly`, `MixFLinear_freqRetain_025/050/075`,
+  `MixFLinear_noFiLM/noPhase/shallowFreq/singlePred` — screening runs recorded in
+  `results/results_master.csv` / `results_screen_*.csv` only; they carry no meaning in the paper.
 - **Field baselines**: iTransformer, TexFilter, PaiFilter (FilterNet), PatchTST, FreTS, FITS, DLinear,
-  RLinear, GLinear, MixLinear, Informer, Autoformer, FEDformer, Pyraformer (+ TSF/tslib variants).
+  RLinear, GLinear, MixLinear (the published 0.1K baseline), Informer, Autoformer, FEDformer,
+  Pyraformer (+ TSF/tslib variants).
 - **ext_baselines/**: FACT, FAiT, FreDN, DTFMixer (their own repos' code; see each subfolder's README).
 
 ## Quick start
