@@ -11,14 +11,17 @@ the raw CSVs in `results/csv/`):
 
 - Traffic, 13-model field: **28 of 60 comparisons won (46.7%)**, iTransformer 22; wins on **all six**
   traffic networks (PEMS03/04/07/08, PEMS-BAY, Traffic).
-- Thirteen benchmarks overall: **55 of 130 comparisons (42.3%)**, more than twice the runner-up.
+- Thirteen benchmarks overall: **50 of 130 comparisons (38.5%)**, more than twice the runner-up
+  (iTransformer, 22). The count includes TexFilter on every dataset where it completed a run: on the
+  traffic grid FPTG-V takes 28 of 60 (iTransformer 22, TexFilter 1) and on the seven general
+  benchmarks 22 of 70.
 - vs. six further baselines retrained under the same protocol (FACT, FAiT, FreDN, FreTS, PatchTST,
   DTFMixer), evaluated separately from the primary field and not counted in the 130-comparison
-  tally: on the traffic cells where they ran, FPTG-V wins 21 of the 25 common FACT cells and all five
-  common cells of each of FAiT, FreTS and PatchTST (FreDN and DTFMixer did not run on traffic); over
-  all the cells both sides run, FACT wins 14 of 41 against FPTG-V, FAiT 19 of 25, FreDN 14 of 20,
-  FreTS 18 of 25, DTFMixer 14 of 20 and PatchTST 11 of 25, which the paper reports as
-  *domain-specific* rather than as an advantage.
+  tally: over the common traffic cells (MSE and MAE each counted), FPTG-V wins 41 of the 50 FACT
+  cells and all ten common cells of each of FAiT, FreTS and PatchTST (all on PEMS08; FreDN and
+  DTFMixer did not run on traffic); over all common cells, FACT wins 33 of 64 against FPTG-V,
+  FAiT 61 of 68, FreDN 42 of 56, FreTS 42 of 60, DTFMixer 33 of 50 and PatchTST 45 of 70, which
+  the paper reports as *domain-specific* rather than as an advantage.
 - Ablations (Table IV, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
   removing the cross-variate branch costs **+14.2%/+23.1%** MSE (PEMS-BAY, P=48/P=336) and averages
   **+5.5%**; the per-bin bypass control averages **+3.9%**. The two further seeds measured on
