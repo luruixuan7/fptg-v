@@ -189,8 +189,10 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                             parts.append('%s mean=%.6f sd=%.6f min=%.6f max=%.6f n=%d' %
                                          (name, v.mean(), v.std(), v.min(), v.max(), v.numel()))
                     if hasattr(m, 'g_time'):
-                        v = _t.sigmoid(m.g_time).cpu()
-                        parts.append('g_time mean=%.6f sd=%.6f min=%.6f max=%.6f n=%d' %
+                        # the temporal fusion weights are softmax-normalized in the
+                        # forward pass, so the dump must use the same normalization
+                        v = _t.softmax(m.g_time, dim=-1).cpu()
+                        parts.append('g_time softmax mean=%.6f sd=%.6f min=%.6f max=%.6f n=%d' %
                                      (v.mean(), v.std(), v.min(), v.max(), v.numel()))
                     if hasattr(m, 'f_gate_r'):
                         v = _t.sigmoid(m.f_gate_r).cpu()

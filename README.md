@@ -72,9 +72,23 @@ mkdir -p dataset && cd dataset
 # download the benchmarks (PEMS03/04/07/08, PEMS-BAY, Traffic, ETTh1/h2, ETTm1/m2, Exchange, Weather,
 # Solar, Electricity) as CSVs; see data/dataset_descriptions.csv for sensors/sampling.
 cd ..
-python -u run.py --model MixFLinearX8 --data custom --root_path ./dataset --data_path PEMS08.csv \
-  --features M --target OT --pred_len 96 --seq_len 336 \
-  --learning_rate 0.001 --seed 2021 --batch_size 16 --train_epochs 15 --patience 5
+python -u run.py \
+  --model MixFLinearX8 \
+  --data custom \
+  --root_path ./dataset \
+  --data_path PEMS08.csv \
+  --features M \
+  --enc_in 170 \
+  --dec_in 170 \
+  --c_out 170 \
+  --seq_len 336 \
+  --pred_len 96 \
+  --learning_rate 0.001 \
+  --seed 2021 \
+  --batch_size 16 \
+  --train_epochs 15 \
+  --patience 5 \
+  --freq t
 ```
 
 Model-specific notes: PatchTST needs `--patch_len 16 --stride 8`; FACT needs `--freq h` and its own
