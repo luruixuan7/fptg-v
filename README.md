@@ -72,12 +72,15 @@ mkdir -p dataset && cd dataset
 # download the benchmarks (PEMS03/04/07/08, PEMS-BAY, Traffic, ETTh1/h2, ETTm1/m2, Exchange, Weather,
 # Solar, Electricity) as CSVs; see data/dataset_descriptions.csv for sensors/sampling.
 cd ..
-python -u run.py --model MixFLinearX8 --data PEMS08 --pred_len 96 --seq_len 336 \
-  --lr 0.001 --seed 2021 --batch_size 16 --epochs 15 --patience 5
+python -u run.py --model MixFLinearX8 --data custom --root_path ./dataset --data_path PEMS08.csv \
+  --features M --target OT --pred_len 96 --seq_len 336 \
+  --learning_rate 0.001 --seed 2021 --batch_size 16 --train_epochs 15 --patience 5
 ```
 
 Model-specific notes: PatchTST needs `--patch_len 16 --stride 8`; FACT needs `--freq h` and its own
-flags; ext models run from their folders in `ext_baselines/`.
+flags; ext models run from their folders in `ext_baselines/`. The main model is registered as
+`MixFLinearX8` in `models/MixFLinearX8.py` (the paper's FPTG-V); the ETT splits follow the loader's
+chronological 12/4/4 months (train/validation/test).
 
 ## Protocol (every cell in this repo)
 
