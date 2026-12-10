@@ -1,0 +1,86 @@
+{
+ "note": "Recorded on one RTX 3080 (10 GB), PyTorch 2.0.0, CUDA 11.7, L=336, T=48; latency = mean+-std of 100 CUDA-synchronised forward passes (batch of one, 20 warm-ups); values quoted in Table I of the paper. Measured with scripts/measure_efficiency.py (see scripts/cost_bench2.sh).",
+ "latency_ms": {
+  "FPTG-V": {
+   "C325": [
+    7.5,
+    1.13
+   ],
+   "C883": [
+    7.6,
+    1.11
+   ],
+   "mem_MB": [
+    30,
+    48
+   ]
+  },
+  "iTransformer": {
+   "C325": [
+    1.86,
+    0.07
+   ],
+   "C883": [
+    1.87,
+    0.16
+   ],
+   "mem_MB": [
+    20,
+    26
+   ]
+  },
+  "PatchTST": {
+   "C325": [
+    2.91,
+    0.11
+   ],
+   "C883": [
+    6.5,
+    0.13
+   ],
+   "mem_MB": [
+    63,
+    143
+   ]
+  },
+  "TexFilter": {
+   "C325": [
+    1.99,
+    0.19
+   ],
+   "C883": [
+    2.04,
+    0.18
+   ],
+   "mem_MB": [
+    13,
+    18
+   ]
+  },
+  "DLinear": {
+   "C325": [
+    0.63,
+    0.02
+   ],
+   "C883": [
+    0.64,
+    0.06
+   ],
+   "mem_MB": [
+    10,
+    13
+   ]
+  }
+ },
+ "params_C325": {
+  "FPTG-V": 2642939,
+  "iTransformer": 1679290,
+  "PatchTST": 1309626,
+  "TexFilter": 160570,
+  "DLinear": 32352,
+  "FEDformer": 5034447,
+  "Pyraformer": 13911354,
+  "Informer": 3416783,
+  "Autoformer": 3461583
+ }
+}

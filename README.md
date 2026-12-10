@@ -118,6 +118,7 @@ chronological 12/4/4 months (train/validation/test).
 | `results/csv/results_ablation.csv` | the ablation runs of Table VI (seven variants x twelve cells, seed 2021) |
 | `results/csv/hp_results.csv`, `results/csv/lookback_results.csv` | the hyperparameter and lookback sweeps quoted in Section IV |
 | `results/csv/gate_results.txt`, `results/csv/corr_stats.json`, `results/csv/train_stats.json`, `results/csv/r_same_stats.json`, `results/csv/fig3_stats.json` | the spectral, correlation and phase statistics behind Figs. 2-3 and the method text |
+| `results/csv/eff_record.json` | the recorded RTX 3080 latency/memory measurements and the as-run parameter counts of Table I |
 
 ## Hardware limits (disclosed, not hidden)
 
