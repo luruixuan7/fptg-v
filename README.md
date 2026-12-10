@@ -22,7 +22,7 @@ the raw CSVs in `results/csv/`):
   DTFMixer did not run on traffic); over all common cells, FACT wins 33 of 64 against FPTG-V,
   FAiT 61 of 68, FreDN 42 of 56, FreTS 42 of 60, DTFMixer 33 of 50 and PatchTST 45 of 70, which
   the paper reports as *domain-specific* rather than as an advantage.
-- Ablations (Table IV, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
+- Ablations (Table VI, single runs at seed 2021, cell-by-cell verified against `results/csv/`):
   removing the cross-variate branch costs **+14.2%/+23.1%** MSE (PEMS-BAY, P=48/P=336) and averages
   **+5.5%**; the per-bin bypass control averages **+3.9%**. The two further seeds measured on
   PEMS08@48 give +4.6%/+0.5% for the cross-variate removal (main run +3.2%) and +15.2%/+11.9% for the
@@ -53,7 +53,7 @@ FPTG-V/
 ### Model zoo (`models/`)
 - **Main model**: `MixFLinearX8.py` — registered as `MixFLinearX8`; this file **is FPTG-V**, the model
   the paper describes. Every paper number for the proposed model comes from this file's runs.
-- **Ablations** (Table IV): `MixFLinearAblBin/XV/Phase/FiLM/Temp/Freq/Head` — one branch removed or the
+- **Ablations** (Table VI): `MixFLinearAblBin/XV/Phase/FiLM/Temp/Freq/Head` — one branch removed or the
   spectral transform bypassed per file; these are the paper's ablation variants.
 - **Phase controls**: `MixFLinearPhaseLinear/NoAmp/NoRot` — the three seed-matched controls of the
   phase-branch analysis.
@@ -115,6 +115,9 @@ chronological 12/4/4 months (train/validation/test).
 | `results/csv/results_r2_seeds.csv` | multi-seed runs |
 | `results/csv/results_r2_skipped.csv` | every cell that did not fit the 10 GB GPU / 16 GB RAM at L=336, with the SKIP_MEM reason (dmesg-verified OOMs) |
 | `results/csv/main_grid.csv`, `results_master.csv`, `results_seedprobe.csv` | consolidated grids used for the paper tables |
+| `results/csv/results_ablation.csv` | the ablation runs of Table VI (seven variants x twelve cells, seed 2021) |
+| `results/csv/hp_results.csv`, `results/csv/lookback_results.csv` | the hyperparameter and lookback sweeps quoted in Section IV |
+| `results/csv/gate_results.txt`, `results/csv/corr_stats.json`, `results/csv/train_stats.json`, `results/csv/r_same_stats.json`, `results/csv/fig3_stats.json` | the spectral, correlation and phase statistics behind Figs. 2-3 and the method text |
 
 ## Hardware limits (disclosed, not hidden)
 
