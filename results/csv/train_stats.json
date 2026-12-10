@@ -1,0 +1,78 @@
+{
+ "PEMS03": {
+  "e10": 0.508,
+  "harm": null,
+  "tv": 0.2581,
+  "top5": 0.0513,
+  "coherence": 1.0,
+  "same_frac": 0.9713,
+  "amp_cv": 0.1558,
+  "mean_corr": 0.8366,
+  "eff_rank": 2.686,
+  "ratio": 0.0075
+ },
+ "PEMS04": {
+  "e10": 0.5082,
+  "harm": null,
+  "tv": 0.2101,
+  "top5": 0.041,
+  "coherence": 1.0,
+  "same_frac": 0.9837,
+  "amp_cv": 0.1492,
+  "mean_corr": 0.7644,
+  "eff_rank": 3.61,
+  "ratio": 0.01176
+ },
+ "PEMS07": {
+  "e10": 0.5738,
+  "harm": null,
+  "tv": 0.2554,
+  "top5": 0.0559,
+  "coherence": 1.0,
+  "same_frac": 0.9535,
+  "amp_cv": 0.1882,
+  "mean_corr": 0.8057,
+  "eff_rank": 3.382,
+  "ratio": 0.00383
+ },
+ "PEMS08": {
+  "e10": 0.5464,
+  "harm": null,
+  "tv": 0.2247,
+  "top5": 0.0425,
+  "coherence": 1.0,
+  "same_frac": 0.9549,
+  "amp_cv": 0.191,
+  "mean_corr": 0.7881,
+  "eff_rank": 3.28,
+  "ratio": 0.0193
+ },
+ "PEMS-BAY": {
+  "e10": 0.5307,
+  "harm": null,
+  "tv": 0.303,
+  "top5": 0.1179,
+  "coherence": 1.0,
+  "same_frac": 0.6516,
+  "amp_cv": 0.6618,
+  "mean_corr": 0.351,
+  "eff_rank": 17.554,
+  "ratio": 0.05401
+ },
+ "Traffic": {
+  "e10": 0.3555,
+  "harm": [
+   0.16797415406142124,
+   0.06743941465040344,
+   0.04426510043075874
+  ],
+  "tv": 0.2067,
+  "top5": 0.0331,
+  "coherence": 1.0,
+  "same_frac": 0.9916,
+  "amp_cv": 0.1429,
+  "mean_corr": 0.8118,
+  "eff_rank": 3.873,
+  "ratio": 0.00449
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "PEMS03": {
+  "R_same": 1.0,
+  "same_frac": 0.9713,
+  "amp_cv": 0.1558
+ },
+ "PEMS04": {
+  "R_same": 1.0,
+  "same_frac": 0.9837,
+  "amp_cv": 0.1492
+ },
+ "PEMS07": {
+  "R_same": 1.0,
+  "same_frac": 0.9535,
+  "amp_cv": 0.1882
+ },
+ "PEMS08": {
+  "R_same": 1.0,
+  "same_frac": 0.9549,
+  "amp_cv": 0.191
+ },
+ "PEMS-BAY": {
+  "R_same": 1.0,
+  "same_frac": 0.6516,
+  "amp_cv": 0.6618
+ },
+ "Traffic": {
+  "R_same": 1.0,
+  "same_frac": 0.9916,
+  "amp_cv": 0.1429
+ }
+}
